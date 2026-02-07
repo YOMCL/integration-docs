@@ -1,0 +1,82 @@
+site_name: YOM API Documentation
+site_description: Documentación oficial de la API de YOM.
+site_author: YOM
+
+theme:
+  name: material
+  logo: assets/images/logo.png
+  favicon: assets/images/favicon.png
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - toc.integrate
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.annotation
+    - content.code.copy
+  language: es
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7 
+        name: Switch to dark mode
+      primary: black
+    - scheme: slate 
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode    
+      primary: black
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.mark
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+nav:
+  - Inicio: index.md
+  - Configuraciones: configuraciones.md
+  - Guías de Integración:
+      - Introducción: guias-de-integracion/guias-de-integracion.md
+      - API Programada: guias-de-integracion/api-programada.md
+      - Requisitos Técnicos: guias-de-integracion/requisitos-tecnicos.md
+      - Endpoints a disponibilizar: guias-de-integracion/endpoints-a-disponibilizar.md
+      - Implementación: guias-de-integracion/implementacion.md
+  - API:
+      - Productos: api/productos.md
+      - Comercios: api/comercios.md
+      - Documentos Tributarios: api/documentos-tributarios.md
+      - Pagos: api/pagos.md
+      - Órdenes: api/ordenes.md
+      - Sobrescrituras: api/sobrescrituras.md
+      - Stock: api/stock.md
+      - Centro de Distribución: api/centro-distribucion.md
+      - Vendedores: api/vendedores.md
+      - Supervisores: api/supervisores.md
+      - Segmentos: api/segmentos.md
+      - Asignación Vendedores: api/asignacion-vendedores.md
+      - Promociones: api/promociones.md
+  - Introducción: api/index.md
+  - Autenticación: api/authentication.md
+  - Endpoints:
+      - Comercios: api/endpoints/merchants.md
+      - Productos: api/endpoints/products.md
+  - Categorías: api/categorias.md
+  - Crédito: api/credito.md
+  - Transacciones: api/transacciones.md 

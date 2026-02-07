@@ -1,0 +1,1367 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del endpoint de Sobrescrituras de la API de YOM">
+      
+      
+        <meta name="author" content="YOM Team">
+      
+      
+      
+        <link rel="prev" href="../stock/">
+      
+      
+        <link rel="next" href="../ordenes/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.3">
+    
+    
+      
+        <title>Sobrescrituras - YOM API Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.50c56a3b.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sobrescrituras" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="YOM API Documentation" class="md-header__button md-logo" aria-label="YOM API Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            YOM API Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sobrescrituras
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../supervisores/" class="md-tabs__link">
+          
+  
+  API
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="YOM API Documentation" class="md-nav__button md-logo" aria-label="YOM API Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    YOM API Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../supervisores/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Supervisores
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vendedores/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vendedores
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comercios/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Comercios
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../productos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Productos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../centro-distribucion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Centro de Distribución
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stock/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stock
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Sobrescrituras
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Sobrescrituras
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#descripcion-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      Descripción General
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Descripción General">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objetivo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consideracion-de-diseno-importante" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consideración de diseño importante
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#por-que-y-como-se-usan-las-sobrescrituras" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Por qué y cómo se usan las sobrescrituras?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplos-de-negocio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejemplos de negocio
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejemplos de negocio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#caso-lista-unica-de-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Caso lista única de precio:
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#casos-multiples-listas-de-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Casos múltiples listas de precio:
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Casos múltiples listas de precio:">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-comercio-una-lista" class="md-nav__link">
+    <span class="md-ellipsis">
+      Un comercio una lista:
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#un-comercio-con-multiples-listas-de-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Un comercio con múltiples listas de precio:
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Un comercio con múltiples listas de precio:">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#restriccion-de-ventas-a-ciertos-productos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restricción de ventas a ciertos productos:
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listas-de-precio-segun-categoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      Listas de precio según categoría:
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#duracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Duración
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Endpoint
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#override" class="md-nav__link">
+    <span class="md-ellipsis">
+      Override
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pricing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pricing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Constraint
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formato-de-respuesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      Formato de Respuesta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flujo-de-integracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Flujo de Integración
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ordenes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Órdenes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pagos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pagos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentos-tributarios/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Documentos Tributarios
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#descripcion-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      Descripción General
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Descripción General">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objetivo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consideracion-de-diseno-importante" class="md-nav__link">
+    <span class="md-ellipsis">
+      Consideración de diseño importante
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#por-que-y-como-se-usan-las-sobrescrituras" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Por qué y cómo se usan las sobrescrituras?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplos-de-negocio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ejemplos de negocio
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejemplos de negocio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#caso-lista-unica-de-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Caso lista única de precio:
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#casos-multiples-listas-de-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Casos múltiples listas de precio:
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Casos múltiples listas de precio:">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-comercio-una-lista" class="md-nav__link">
+    <span class="md-ellipsis">
+      Un comercio una lista:
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#un-comercio-con-multiples-listas-de-precio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Un comercio con múltiples listas de precio:
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Un comercio con múltiples listas de precio:">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#restriccion-de-ventas-a-ciertos-productos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restricción de ventas a ciertos productos:
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listas-de-precio-segun-categoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      Listas de precio según categoría:
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#duracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Duración
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Endpoint
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#campos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Campos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Campos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#override" class="md-nav__link">
+    <span class="md-ellipsis">
+      Override
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pricing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pricing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      Constraint
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formato-de-respuesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      Formato de Respuesta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flujo-de-integracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Flujo de Integración
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="sobrescrituras">Sobrescrituras</h1>
+<h2 id="descripcion-general">Descripción General</h2>
+<p>Las <strong>Sobrescrituras</strong> son configuraciones que permiten reemplazar campos y configuraciones para <strong>Productos</strong> dentro de <strong>Segmentos</strong> particulares en el sistema de <strong>YOM</strong>. Permite ajustar precios y condiciones de venta a un grupo de <strong>Comercios</strong> previamente segmentados. Esto facilita la personalización de precios y descuentos según diferentes criterios y períodos de tiempo.</p>
+<h3 id="objetivo">Objetivo</h3>
+<p>Permitir que un <strong>Comercio</strong> vea de forma correcta y personalizada un catálogo de <strong>Productos</strong>. Esto implica que el comercio debe ver solo los productos que tiene asignados al igual que con precios y condiciones comerciales correctas.</p>
+<h3 id="consideracion-de-diseno-importante">Consideración de diseño importante</h3>
+<p>Si bien el objeto de <strong>Producto</strong> también contiene información de precio y si el producto se encuentra habilitado o no, se tomó la decisión de diseño de que para todos los <strong>clientes</strong> (CPG) y todos los <strong>comercios</strong> estas características (precio y habilitado) <strong>siempre</strong> deberían venir desde un override. Esto con el objetivo que el precio y la habilitación sea responsabilidad de solo un modelo.</p>
+<h3 id="por-que-y-como-se-usan-las-sobrescrituras">¿Por qué y cómo se usan las sobrescrituras?</h3>
+<p>El problema de que un <strong>comercio</strong> vea el catálogo bien es un problema que cada CPG resuelve de forma particular y con reglas de negocio variadas. La solución de fuerza bruta a este problema es guardar el par (<strong>producto, comercio</strong>) para cada producto y comercio. Si bien esto es una solución correcta, produce una cantidad gigante de datos, por lo que es necesario usar una solución más eficiente que serían las sobrescrituras. En este caso se guardan dos pares de datos críticos (<strong>producto, segmento</strong>) que corresponde a la sobrescritura y (<strong>segmento, comercio</strong>) que corresponde al modelo de <strong>usersegments</strong>. De esta forma si dos comercios comparten segmentos van a ver el mismo catálogo y no necesario duplicar la información de productos. Esto permite reducir el tamaño de datos guardados en varios órdenes de magnitud.</p>
+<p>Un detalle importante es que no es necesario que todos los <strong>productos</strong> tengan <strong>sobrescrituras</strong> para un <strong>segmento</strong>, y que un comercio puede pertenecer a varios segmentos. En caso de que un comercio tenga un producto modificado por dos segmentos, estas sobrescrituras se aplican en orden de <strong>prioridad</strong> más alta a más baja al momento de consultar el catálogo. Aplicar una sobrescritura consiste en modificar los campos que se encuentran en Override, al valor de la sobrescritura que se está aplicando. Si la sobrescritura no contiene un campo, no se modifica. De forma similar el campo enabled de overrides determina si un producto está habilitado o no. Un producto está habilitado si el override de menor prioridad, tiene como valor <strong>true</strong>, si tiene <strong>false</strong> el producto no se ve para ese comercio.</p>
+<p>Para asegurar que todos los productos estén habilitados y tengan precio por override se estila crear un <strong>segmento base</strong>, este es un segmento al que todos los comercios pertenecen, en este segmento base se crea una <strong>sobrescritura</strong> por <strong>producto</strong>. Esta sobrescritura se caracteriza por tener el campo <strong>enabled</strong> con valor <strong>false</strong> y una prioridad con un valor alto (es decir los otros overrides sobreescriben el base), el valor que se suele usar para esto es 10000. También se le suele poner un precio de <strong>99999</strong> pero eso es algo que se hace para que sea más fácil encontrar algún error.</p>
+<h3 id="ejemplos-de-negocio">Ejemplos de negocio</h3>
+<h4 id="caso-lista-unica-de-precio">Caso lista única de precio:</h4>
+<p>Si un cliente tiene una lista de precios que se usa para todos los comercios. Se van a tener dos segmentos: el segmento base y el segmento que corresponde a la lista de precio única. Todos los comercios van a tener asignados estos dos segmentos. Y en el segmento de lista única se van a tener un override para cada producto (si la lista de precio no incluye un producto el override base va a apagarlo).</p>
+<h4 id="casos-multiples-listas-de-precio">Casos múltiples listas de precio:</h4>
+<h5 id="un-comercio-una-lista">Un comercio una lista:</h5>
+<p>Esto ocurre cuando un comercio tiene una única lista de precio, esto puede ocurrir por precios regionales, por condiciones comerciales entre otros. En este caso si existen N listas de precios, existen N+1 segmentos, el segmento base, y un segmento por lista de precio. Cada comercio tiene dos segmentos, el segmento base y uno de los otros segmentos. En este caso puede que no todos los productos tengan override, debido a que existen productos que son exclusivos a ciertas regiones.</p>
+<h5 id="un-comercio-con-multiples-listas-de-precio">Un comercio con múltiples listas de precio:</h5>
+<p>Esta situación ocurre cuando la segmentación de precios varía por categoría, o cuando existen restricciones para vender ciertos productos a un comercio (por ejemplo, alcohol). A continuación se presentan varios ejemplos:</p>
+<h6 id="restriccion-de-ventas-a-ciertos-productos">Restricción de ventas a ciertos productos:</h6>
+<p>Tomando el ejemplo de alcoholes y precios regionales, si hay N regiones se tendrían N+2 segmentos: el segmento base, el segmento de los productos restringidos y un segmento por región. El segmento restringido tiene una prioridad más baja (es decir, es el más autoritativo). Para este caso hay dos opciones de cómo manejar el segmento de productos restringidos:</p>
+<ol>
+<li>La primera opción es que los productos restringidos estén apagados en los segmentos regionales, y el segmento de productos restringidos tenga un override que los encienda.</li>
+<li>Alternativamente, se puede hacer que los segmentos regionales enciendan el producto y el segmento restringido lo apague. El caso a usar depende de cómo maneje el cliente estas restricciones. Es importante notar que los overrides del segmento restringido no deberían tener pricing, para evitar modificar el precio.</li>
+</ol>
+<h6 id="listas-de-precio-segun-categoria">Listas de precio según categoría:</h6>
+<p>Este es un caso que puede ocurrir cuando un cliente tiene segmentación de precios según categoría. Supongamos que un cliente vende lácteos y jugos, y que las listas de precio se manejan de forma separada. En este caso si hay N listas de precio de lácteos y M listas de precio de jugo, van a existir N + M + 1 segmentos. Y cada comercio va a tener 3 segmentos: el segmento base, un segmento de lácteos y un segmento de jugos. Los segmentos de lácteos solo van a tener overrides de productos lácteos y segmentos de jugo se van a comportar de forma análoga.</p>
+<h2 id="duracion">Duración</h2>
+<p>Cada <strong>Sobrescritura</strong> tiene un período de validez definido mediante un <strong>rango de fechas</strong>. Esto permite controlar cuándo estará activa la <strong>Sobrescritura</strong> en la plataforma según las estrategias comerciales.</p>
+<h2 id="endpoint">Endpoint</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">GET /api/override</span>
+</code></pre></div>
+<h2 id="campos">Campos</h2>
+<h3 id="override">Override</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Carácter</th>
+<th>Descripción</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>productId</td>
+<td>Texto</td>
+<td>🟢 Requerido</td>
+<td>Identificador único del <strong>Producto</strong></td>
+<td>"SKU001"</td>
+</tr>
+<tr>
+<td>segmentId</td>
+<td>Texto</td>
+<td>🟢 Requerido</td>
+<td>Identificador único del <strong>Segmento</strong></td>
+<td>"SEG001"</td>
+</tr>
+<tr>
+<td>productName</td>
+<td>Texto</td>
+<td>🟡 Recomendado</td>
+<td>Nombre del <strong>Producto</strong></td>
+<td>"Harina de Trigo Integral"</td>
+</tr>
+<tr>
+<td>segmentName</td>
+<td>Texto</td>
+<td>🟡 Recomendado</td>
+<td>Nombre del <strong>Segmento</strong></td>
+<td>"Segmento A"</td>
+</tr>
+<tr>
+<td>startDate</td>
+<td>Fecha</td>
+<td>🟢 Requerido</td>
+<td>Fecha de inicio para la validez de la <strong>Sobrescritura</strong> sobre el <strong>Segmento</strong></td>
+<td>"2024-07-01T00:00:00.000Z"</td>
+</tr>
+<tr>
+<td>endDate</td>
+<td>Fecha</td>
+<td>🟢 Requerido</td>
+<td>Fecha de término para la validez de la <strong>Sobrescritura</strong> sobre el <strong>Segmento</strong></td>
+<td>"2024-12-31T23:59:59.999Z"</td>
+</tr>
+<tr>
+<td>pricing</td>
+<td>Objeto → <strong>Pricing</strong></td>
+<td>🟡 Recomendado</td>
+<td><strong>Sobrescrituras</strong> relacionadas al precio del <strong>Producto</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>constraints</td>
+<td>Objeto → Constraint</td>
+<td>🟡 Recomendado</td>
+<td><strong>Sobrescrituras</strong> relacionadas a las restricciones de compra para ventas B2B del <strong>Producto</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>isDisabled</td>
+<td>Bool</td>
+<td>🟢 Requerido</td>
+<td>¿Está el <strong>Producto</strong> deshabilitado para venta B2B dentro del <strong>Segmento</strong>?</td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pricing">Pricing</h3>
+<p>La estructura <code>pricing</code> permite definir <strong>Sobrescrituras</strong> relacionadas al precio del <strong>Producto</strong> dentro del <strong>Segmento</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Carácter</th>
+<th>Descripción</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pricePerUnit</td>
+<td>Número</td>
+<td>🟢 Requerido</td>
+<td>Precio por unidad del <strong>Producto</strong> dentro del <strong>Segmento</strong> (sin impuestos)</td>
+<td>10000</td>
+</tr>
+<tr>
+<td>operation</td>
+<td>Texto</td>
+<td>🟡 Recomendado</td>
+<td>Operación a realizar sobre el <code>pricePerUnit</code> del <strong>Producto</strong></td>
+<td>"replace", "add", "multiply"</td>
+</tr>
+<tr>
+<td>discountType</td>
+<td>Texto</td>
+<td>🟡 Recomendado</td>
+<td>Tipo de descuento a aplicar</td>
+<td>"percentage", "amount"</td>
+</tr>
+<tr>
+<td>discountList</td>
+<td>Lista de Números</td>
+<td>🟡 Recomendado</td>
+<td>Lista con los valores a aplicar como descuento según los campos y <code>discountType</code></td>
+<td>[0.05, 0.10]</td>
+</tr>
+<tr>
+<td>steps</td>
+<td>Lista de Objetos → <strong>Step</strong></td>
+<td>🟡 Recomendado</td>
+<td>Lista de sobrescrituras sobre el <code>pricePerUnit</code> del <strong>Producto</strong> según la <strong>cantidad a comprar</strong></td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="step">Step</h3>
+<p>La estructura <code>step</code> permite definir <strong>Sobrescritura</strong> de precio base según la cantidad de unidades compradas. Busca permitir que mientras más unidades compre el <strong>Comercio</strong>, mejor sea su precio.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Carácter</th>
+<th>Descripción</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lowerLimit</td>
+<td>Número</td>
+<td>🟢 Requerido</td>
+<td>Cantidad de unidades mínimas para aplicar el <code>discount</code> sobre el <code>pricePerUnit</code> del <strong>Producto</strong> según el campo <code>operation</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>discount</td>
+<td>Texto</td>
+<td>🟢 Requerido</td>
+<td>Descuento a aplicar sobre el <code>pricePerUnit</code> luego de alcanzar el <code>lowerLimit</code></td>
+<td>0.20</td>
+</tr>
+</tbody>
+</table>
+<h3 id="constraint">Constraint</h3>
+<p>La estructura <code>constraints</code> permite definir sobrescrituras sobre el mismo campo en el objeto del <strong>Producto</strong>. Esto se usa principalmente para cambiar las unidades mínimas de compra para cierto <strong>Segmento</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Carácter</th>
+<th>Descripción</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>minUnit</td>
+<td>Número</td>
+<td>🟢 Requerido</td>
+<td>Mínimo de unidades de compra para B2B</td>
+<td>12</td>
+</tr>
+<tr>
+<td>stepSize</td>
+<td>Número</td>
+<td>🟢 Requerido</td>
+<td>Incremento en unidades después de alcanzar el mínimo para B2B</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="formato-de-respuesta">Formato de Respuesta</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&quot;productName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Harina de Trigo Integral&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">&quot;productId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SKU001&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">&quot;segmentName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Segmento A&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">&quot;segmentId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SEG001&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">&quot;pricing&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">&quot;pricePerUnit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">&quot;operation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;replace&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">&quot;discountType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;percentage&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">&quot;discountList&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.05</span><span class="p">,</span><span class="w"> </span><span class="mf">0.10</span><span class="p">],</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="nt">&quot;steps&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">            </span><span class="nt">&quot;lowerLimit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">            </span><span class="nt">&quot;discount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.15</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">            </span><span class="nt">&quot;lowerLimit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">            </span><span class="nt">&quot;discount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.20</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="p">]</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">  </span><span class="nt">&quot;constraints&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="nt">&quot;minUnit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">    </span><span class="nt">&quot;stepSize&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">  </span><span class="nt">&quot;isDisabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">  </span><span class="nt">&quot;startDate&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2024-07-01T00:00:00.000Z&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">  </span><span class="nt">&quot;endDate&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2024-12-31T23:59:59.999Z&quot;</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="p">}</span>
+</code></pre></div>
+<h2 id="flujo-de-integracion">Flujo de Integración</h2>
+<ul>
+<li><strong>Anterior</strong>: <a href="../stock">Stock</a></li>
+<li><strong>Siguiente</strong>: <a href="../documentos-tributarios">Documentos Tributarios</a> </li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var tab,labels=set.querySelector(".tabbed-labels");for(tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "search.highlight", "search.suggest", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7c377c4.min.js"></script>
+      
+    
+  </body>
+</html>

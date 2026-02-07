@@ -1,0 +1,14 @@
+title: YOM API Documentation
+description: Documentación de la API de YOM
+theme: jekyll-theme-minimal
+baseurl: ""
+url: ""
+
+# Configuración de navegación
+nav_order: 1
+
+# Configuración de la documentación
+collections:
+  api:
+    output: true
+    permalink: "/:collection/:path/" 
